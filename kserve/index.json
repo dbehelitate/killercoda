@@ -1,6 +1,6 @@
 {
-  "title": "KServe Modelcars and Zero-Copy OCI Loading",
-  "description": "Architect and deploy KServe modelcars. Analyze process namespace sharing, /proc VFS symlinking, and KServe InferenceService abstractions.",
+  "title": "Deploy a Chatbot with KServe",
+  "description": "Architect and deploy KServe modelcars with Linux Symlinks",
   "backend": {
     "imageid": "kubernetes-kubeadm-1node",
     "resources": {
