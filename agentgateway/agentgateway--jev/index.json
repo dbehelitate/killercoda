@@ -1,5 +1,5 @@
 {
-  "title": "Agentgateway Guardrails with Jev (K8s)",
+  "title": "Agentgateway Guardrails with Jev",
   "description": "Configure Agentgateway on Kubernetes to intercept LLM prompts and validate them using a mock TypeSafe Jev webhook.",
   "details": {
     "steps": [
