@@ -78,7 +78,6 @@ kubectl apply -f manual-pod.yaml
 #### Test pod
 
 ```bash
-
 kubectl get pods -n kserve-test -w
 ```{{exec}}
 
