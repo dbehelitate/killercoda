@@ -1,6 +1,6 @@
 {
   "title": "Deploy a Chatbot with KServe",
-  "description": "Architect and deploy KServe modelcars with Linux Symlinks",
+  "description": "llama.cpp and model sidecars with Linux Symlinks",
   "backend": {
     "imageid": "kubernetes-kubeadm-1node",
     "resources": {
