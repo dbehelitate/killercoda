@@ -10,7 +10,7 @@ Now let's open a magic window to chat with our robot!
 kubectl port-forward --address 0.0.0.0 pod/tiny-gguf -n kserve-test 8080:8080 > /dev/null 2>&1 &
 ```{{exec}}
   
-[Open ChatBot]({{TRAFFIC_HOST1_8080}})
+[CLick and open the Chat]({{TRAFFIC_HOST1_8080}})
 
 OR
 - CLICK the Traffic or Ports button at the top of your Killercoda screen  
