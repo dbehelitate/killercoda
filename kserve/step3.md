@@ -125,9 +125,9 @@ something has gone wrong with the escaping or variable expansion. You should see
 
 My suggestion would be to start with a simple shell experiment:
 
-    echo $$
-    ln -s /proc/$$/root/models models
-    ls -l models
+ echo $$
+ ln -s /proc/$$/root/models models
+ ls -l models
 
 This lets you see the PID expansion directly, without involving YAML or any additional escaping. Note that the process whose PID you reference needs to stay alive for the `/proc/<PID>/root` link to remain valid.
 
