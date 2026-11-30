@@ -87,7 +87,8 @@ kubectl get pods -n kserve-test -w
   
 ```bash
 kubectl exec tiny-gguf -c modelcar -n kserve-test -- ls -la /mnt/
-```
+```{{exec}}
+
 
 #### Test Pod Connection 
 
