@@ -73,14 +73,16 @@ spec:
 kubectl apply -f manual-pod.yaml
 ```{{exec}}
 
-  Wait for "Running" containers
+ 
 
 #### Test pod
 
 ```bash
 kubectl get pods -n kserve-test -w
 ```{{exec}}
-
+  
+ Wait for "Running" containers
+  
 #### Test symlink
   
 ```bash
