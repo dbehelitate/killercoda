@@ -4,7 +4,7 @@
   "items": [
     {
       "path": "kserve",
-      "title": "KServe a chat with llama.cpp"
+      "title": "KServe llama.cpp chatbot"
     },
     {
       "path": "kagent",
