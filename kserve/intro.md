@@ -3,9 +3,9 @@ This is how KServe works under the hood.
   
 Copying 750GB of Ai Model to every pod is a bottleneck.  
       
-    ❌ **Copy** 750GB = emptyDir/initContainer    
+  ❌ **Copy** 750GB = emptyDir/initContainer    
     
-    ✅ **Read** 750GB = symlink/KServe  
+  ✅ **Read** 750GB = symlink/KServe  
   
 ![KServe Modelcar Architecture](./assets/OCI.ModelContainer.-emptydir-.png)  
   
