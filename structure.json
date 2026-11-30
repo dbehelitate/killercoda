@@ -12,11 +12,11 @@
     },
     {
       "path": "agentgateway",
-      "title": "agentgateway  with JEV & Promptfoo"
-    },   
+      "title": "agentgateway with JEV & Promptfoo"
+    },
     {
       "path": "flyte",
-      "title": "Pytorch & Training on Kubernetesw"
-    }    
+      "title": "Pytorch & Training on Kubernetes"
+    }
   ]
 }
