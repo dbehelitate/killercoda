@@ -1,18 +1,22 @@
 {
-  "title": "Agent Gateway Scenarios",
-  "description": "Playgrounds Agent Gateway con JEV e Promptfoo",
+  "title": "kagent Scenarios",
+  "description": "Playgrounds Agent Gateway with System One JEV, Union.ai Flyte, Solo.io kagent.",
   "items": [
     {
       "path": "kserve",
-      "title": "Gen Ai on Kubernetes"
+      "title": "Deploy a llama.cpp chatbot"
     },
     {
-      "path": "agentgateway--jev",
-      "title": "Agent Gateway - JEV"
+      "path": "kagent",
+      "title": "Build Agents on Kubernetes"
     },
     {
-      "path": "agentgateway--promptfoo",
-      "title": "Agent Gateway - Promptfoo"
-    }   
+      "path": "agentgateway",
+      "title": "agentgateway  with JEV & Promptfoo"
+    },   
+    {
+      "path": "flyte",
+      "title": "Pytorch & Training on Kubernetesw"
+    }    
   ]
 }
