@@ -11,7 +11,7 @@ kubectl create namespace kserve-test
 nano manual-pod.yaml
 ```{{exec}}
 
-Copy this yaml in nano editor
+## Copy this yaml in nano editor
   
 ```YAML
 apiVersion: v1
