@@ -1,10 +1,10 @@
 {
   "title": "kagent & agentgateway",
-  "description": "Playgrounds Agent Gateway with System One JEV, Union.ai Flyte, Solo.io kagent.",
+  "description": "Playgrounds agentgateway with System One JEV, Solo.io kagent.",
   "items": [
     {
       "path": "kserve",
-      "title": "KServe a Chat"
+      "title": "KServe a GPT Chatbot"
     },
     {
       "path": "kagent",
