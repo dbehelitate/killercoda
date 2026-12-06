@@ -3,7 +3,7 @@
 </p>  
 
  
-## CLICK THE LINK AND PLAY
+
 ### <p align="center">https://killercoda.com/dbehelitate/scenario/kserve</p>       
 
 
@@ -13,7 +13,7 @@
 <div align="center">
 
 
-#### *Zero-Setup / AI Evals inside a live browser-based terminal sandbox. *
+### *Zero-Setup / AI Evals inside a live browser-based terminal sandbox. *
 
 
 
