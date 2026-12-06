@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="200" height="100" alt="brain_logo-B6LLJ4-J" src="https://github.com/user-attachments/assets/e692f026-dfb0-40d0-9462-ef4cfc8c5c4f" />  
+  <img width="300" height="150" alt="brain_logo-B6LLJ4-J" src="https://github.com/user-attachments/assets/03385196-3004-4ec4-a71a-f81f9c713e07" />
 </p>  
 
  
