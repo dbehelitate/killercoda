@@ -140,7 +140,7 @@ while True:
     print(f"\nAnswer: {answer}")
 EOF
 
-chmod +x /root/rag-app/rag.py
+chmod +x /root/rag-app/rag.py && cd /root/rag-app/rag.py
 ```{{exec}}
   
 Now run it with
