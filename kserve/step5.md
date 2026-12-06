@@ -2,7 +2,13 @@
   
 Traditional model initialization relies on `initContainers` copying data from remote storage into `emptyDir` volumes.
 KServe mitigates this anti-pattern through direct OCI image execution.  
+
+### Delete old pod  
   
+```bash
+kubectl delete pod tiny-gguf -n kserve-test
+```{{exec}}
+ 
 #### Install KServe 
 
 ```bash
