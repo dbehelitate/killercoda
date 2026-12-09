@@ -31,7 +31,7 @@ apiVersion: serving.kserve.io/v1alpha1
 kind: ServingRuntime
 metadata:
   name: llama-cpp-runtime
-  namespace: kserve-test
+  namespace: kserve
 spec:
   supportedModelFormats:
     - name: custom
@@ -68,7 +68,7 @@ apiVersion: serving.kserve.io/v1beta1
 kind: InferenceService
 metadata:
   name: tiny-svc
-  namespace: kserve-test
+  namespace: kserve
 spec:
   predictor:
     model:
