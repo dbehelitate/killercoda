@@ -1,7 +1,9 @@
 ## KServe and Native Volumes
 
-#### The modelcar paradigm: a transitional bridge technology.  
-
+#### The modelcar paradigm: a transitional bridge technology.    
+  
+![KServe Architecture](./assets/kserve-3.png)  
+  
 1. Kubernetes 1.35 introduced BETA "OCI Image Volume Mounts" allowing Container Runtime Interface (CRI) to mount images directly as local volumes.  
 This deprecates the necessity for process namespace sharing, VFS traversal hacks, and sidecar execution.  
   
