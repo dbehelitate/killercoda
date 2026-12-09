@@ -9,8 +9,8 @@ Copying 750GB of Ai Model to every pod is a bottleneck.
   
 ![KServe Modelcar Architecture](./assets/OCI.ModelContainer.-emptydir-.png)  
   
-1) We'll learn to deploy ONE ChatBOT with Symlink(MANUAL POD)   
-2) We'll learn to deploy HOUNDREDS of ChatBOT with LLMInferenceService (KServe)  
+1) We'll learn to deploy a ChatBOT with Symlink(MANUAL POD)   
+2) We'll learn to deploy a ChatBOT with LLMInferenceService (KServe)  
 
 KServe OCI Example:  
 https://kserve.github.io/website/docs/model-serving/storage/providers/oci
