@@ -4,6 +4,10 @@
   "items": [
     {
       "path": "kserve",
+      "title": "Build a RAG and KServe a GPT Chatbot"
+    },
+    {
+      "path": "kserve-only",
       "title": "KServe a GPT Chatbot"
     },
     {
@@ -20,3 +24,4 @@
     }
   ]
 }
+
