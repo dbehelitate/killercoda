@@ -19,9 +19,16 @@ data:
       "enableModelcar": "true"
     }
 ```  
-  
+```kubectl
+kubectl patch configmap/inferenceservice-config -n kserve --type=strategic -p '{"data": {"deploy": "{\"defaultDeploymentMode\": \"Standard\"}"}}'
+```
+
 ```bash
-kubectl edit configmap inferenceservice-config -n kserve
+kubectl patch configmap inferenceservice-config -n kserve --type=merge -p '{
+  "data": {
+    "storageInitializer": "{\"image\":\"kserve/storage-initializer:latest\",\"memoryRequest\":\"100Mi\",\"memoryLimit\":\"1Gi\",\"cpuRequest\":\"100m\",\"cpuLimit\":\"1\",\"enableModelcar\":true,\"cpuModelcar\":\"10m\",\"memoryModelcar\":\"15Mi\",\"uidModelcar\":1010}"
+  }
+}'
 ```
 
 #### Runtime.yaml
@@ -75,7 +82,7 @@ spec:
       modelFormat:
         name: custom
       runtime: llama-cpp-runtime
-      storageUri: oci://docker.io/library/modelcar-tiny-gguf:v1
+      storageUri: oci://docker.io/library/modelcar-tiny-gguf:latest
  ```
 
 ### Now with some portforwarding you should be able to reach the dashboard.
@@ -84,14 +91,14 @@ spec:
     
 ```bash
 # usefull   
-kubectl port-forward -n kserve-test svc/tiny-svc-predictor-default 8080:80
+kubectl port-forward -n kserve svc/tiny-svc-predictor-default 8080:80
 
 kubectl port-forward --address 0.0.0.0 pod/tiny-gguf -n kserve-test 8080:8080 > /dev/null 2>&1 &
   
-kubectl get isvc tiny-svc -n kserve-test
+kubectl get isvc tiny-svc -n kserve
 
-kubectl describe isvc tiny-svc -n kserve-test
+kubectl describe isvc tiny-svc -n kserve
 
-kubectl logs tiny-svc-predictor-6658db44f6-8nf4h -c kserve-container -n kserve-test
+kubectl logs tiny-svc-predictor-6658db44f6-8nf4h -c kserve-container -n kserve
 
 ```
