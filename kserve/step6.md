@@ -22,13 +22,18 @@ data:
 ```kubectl
 kubectl patch configmap/inferenceservice-config -n kserve --type=strategic -p '{"data": {"deploy": "{\"defaultDeploymentMode\": \"Standard\"}"}}'
 ```
-
 ```bash
 kubectl patch configmap inferenceservice-config -n kserve --type=merge -p '{
   "data": {
     "storageInitializer": "{\"image\":\"kserve/storage-initializer:latest\",\"memoryRequest\":\"100Mi\",\"memoryLimit\":\"1Gi\",\"cpuRequest\":\"100m\",\"cpuLimit\":\"1\",\"enableModelcar\":true,\"cpuModelcar\":\"10m\",\"memoryModelcar\":\"15Mi\",\"uidModelcar\":1010}"
   }
 }'
+```
+```
+kubectl patch configmap/inferenceservice-config -n kserve --type=strategic -p '{"data": {"ingress": "{\"disableIstioVirtualHost\": true}"}}'
+```
+```
+kubectl rollout restart deployment kserve-controller-manager -n kserve
 ```
 
 #### Runtime.yaml
@@ -49,13 +54,13 @@ spec:
       image: ghcr.io/ggml-org/llama.cpp:server
       args:
         - -m
-        - /mnt/models/model.gguf
+        - /mnt/models/SmolLM2-135M-Instruct-Q4_K_M.gguf
         - --host
         - 0.0.0.0
         - --port
         - "8080"
         - --ctx-size
-        - "1024"
+        - "3000"
       ports:
         - containerPort: 8080
           protocol: TCP
