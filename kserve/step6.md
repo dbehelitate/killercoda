@@ -82,7 +82,7 @@ spec:
       modelFormat:
         name: custom
       runtime: llama-cpp-runtime
-      storageUri: oci://docker.io/library/modelcar-tiny-gguf:latest
+      storageUri: https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf
  ```
 
 ### Now with some portforwarding you should be able to reach the dashboard.
