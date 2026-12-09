@@ -21,7 +21,8 @@ data:
       "enableModelcar": "true"
     }
 
-```  
+```
+```
 kubectl patch configmap inferenceservice-config -n kserve --type=merge -p '{
   "data": {
     "deploy": "{\"defaultDeploymentMode\":\"Standard\"}",
