@@ -88,8 +88,14 @@ spec:
  ```
 
 ### Now with some portforwarding you should be able to reach the dashboard.
+
+```
+kubectl port-forward --address 0.0.0.0 -n kserve svc/tiny-svc-predictor 8080:80 > /dev/null 2>&1 &
+```
+
 ### If something doesn't work try troubleshooting with AI Help.
 ### Every logged Mistake is a Victory.
+
     
 ```bash
 # usefull   
