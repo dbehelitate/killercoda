@@ -1,0 +1,28 @@
+{
+  "title": "Deploy a Chatbot with KServe",
+  "description": "LLMInferenceService",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node",
+    "resources": {
+      "ram": "4Gi",
+      "cpu": "2"
+    }
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "assets/background.sh",
+      "foreground": "assets/foreground.sh"      
+    },
+    "steps": [
+      {
+        "title": "Install KServe",
+        "text": "step1.md"
+      },
+      {
+        "title": "InferenceService",
+        "text": "step2.md"
+      }   
+    ]
+  }
+}
