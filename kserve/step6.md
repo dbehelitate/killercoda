@@ -18,20 +18,17 @@ data:
       "defaultDeploymentMode": "Serverless",
       "enableModelcar": "true"
     }
+
 ```  
-```kubectl
-kubectl patch configmap/inferenceservice-config -n kserve --type=strategic -p '{"data": {"deploy": "{\"defaultDeploymentMode\": \"Standard\"}"}}'
-```
-```bash
 kubectl patch configmap inferenceservice-config -n kserve --type=merge -p '{
   "data": {
-    "storageInitializer": "{\"image\":\"kserve/storage-initializer:latest\",\"memoryRequest\":\"100Mi\",\"memoryLimit\":\"1Gi\",\"cpuRequest\":\"100m\",\"cpuLimit\":\"1\",\"enableModelcar\":true,\"cpuModelcar\":\"10m\",\"memoryModelcar\":\"15Mi\",\"uidModelcar\":1010}"
+    "deploy": "{\"defaultDeploymentMode\":\"Standard\"}",
+    "storageInitializer": "{\"image\":\"kserve/storage-initializer:latest\",\"memoryRequest\":\"100Mi\",\"memoryLimit\":\"1Gi\",\"cpuRequest\":\"100m\",\"cpuLimit\":\"1\",\"enableModelcar\":true,\"cpuModelcar\":\"10m\",\"memoryModelcar\":\"15Mi\",\"uidModelcar\":1010}",
+    "ingress": "{\"ingressGateway\":\"knative-serving/knative-ingress-gateway\",\"ingressService\":\"istio-ingressgateway.istio-system.svc.cluster.local\",\"disableIstioVirtualHost\":true}"
   }
 }'
 ```
-```
-kubectl patch configmap/inferenceservice-config -n kserve --type=strategic -p '{"data": {"ingress": "{\"disableIstioVirtualHost\": true}"}}'
-```
+
 ```
 kubectl rollout restart deployment kserve-controller-manager -n kserve
 ```
