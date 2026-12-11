@@ -11,16 +11,16 @@
       "title": "KServe a GPT Chatbot"
     },
     {
+      "path": "agentgateway",
+      "title": "agentgateway with SystemOne Decisions model"
+    },
+    {
       "path": "kagent",
       "title": "Build Agents on Kubernetes"
     },
     {
-      "path": "agentgateway",
-      "title": "agentgateway with JEV & Promptfoo"
-    },
-    {
       "path": "flyte",
-      "title": "Pytorch & Training on Kubernetes"
+      "title": "Pytorch,Training & agentic workflows on Kubernetes"
     }
   ]
 }
