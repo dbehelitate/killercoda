@@ -1,21 +1,3 @@
-#!/bin/bash
-#Custom Decision Model Deployment
-
-#First i download the kubernetes gateway api extension
-#export GWAPI_VERSION=1.7.0
-#kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v$GWAPI_VERSION/standard-install.yaml
-
-#the the ag crd
-#helm upgrade -i --create-namespace \
-#  --namespace agentgateway-system \
-#  --version 0.0.0-latest-dev agentgateway-crds oci://cr.agentgateway.dev/charts/agentgateway-crds
-
-#and ag ControlPlane
-#helm upgrade -i -n agentgateway-system agentgateway oci://cr.agentgateway.dev/charts/agentgateway \
-#  --version 0.0.0-latest-dev \
-#  --set controller.image.pullPolicy=Always
-
-```bash
 #!/usr/bin/env bash
 set -e
 
@@ -106,7 +88,5 @@ printf '\n%b' "$GREEN"
 echo "  SYSTEM ONE INITIALIZATION COMPLETE"
 echo "  AGENTGATEWAY DEPLOYMENT SEQUENCE FINISHED"
 printf '%b\n\n' "$RESET"
-```
 
-#!/bin/bash
 while [ ! -f /tmp/banner.txt ]; do sleep 0.1; done; clear; echo -e "\e[1;32m"; cat /tmp/banner.txt; echo -e "\n⚡Env Ready⚡\e[0m\n"
