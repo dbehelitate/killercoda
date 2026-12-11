@@ -4,7 +4,7 @@
   "items": [
     {
       "path": "kserve",
-      "title": "KServe SymLink pattern" 
+      "title": "SymLink pattern in KServe" 
     },
     {
       "path": "kserve-only",
