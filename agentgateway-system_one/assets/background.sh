@@ -96,6 +96,7 @@ printf '%b\n\n' "$RESET"
 # CREATE FOREGROUND BANNER
 # ============================================================
 
+printf '%b' "$CYAN"
 cat <<'EOF' > /tmp/banner.txt
       $$\ $$\                 $$\                 $$\ $$\   $$\                $$\
       $$ |$$ |                $$ |                $$ |\__|  $$ |               $$ |

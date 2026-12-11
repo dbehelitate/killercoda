@@ -1,67 +1,16 @@
 #!/usr/bin/env bash
 
-# ============================================================
-# STEP 01 | INSTALL GATEWAY API
-# ============================================================
 
-export GWAPI_VERSION=1.7.0
+while [ ! -f /tmp/background_ready ]; do sleep 0.1; done
 
-kubectl apply --server-side \
-  -f "https://github.com/kubernetes-sigs/gateway-api/releases/download/v${GWAPI_VERSION}/standard-install.yaml"
+clear
 
-printf '%b\n' "${CYAN}[${GREEN}#####${GRAY}...............${CYAN}]${RESET}"
-
-# ============================================================
-# STEP 02 | INSTALL AGENTGATEWAY CRDs
-# ============================================================
-
-helm upgrade -i --create-namespace \
-  --namespace agentgateway-system \
-  --version v1.8.1 \
-  agentgateway-crds \
-  oci://cr.agentgateway.dev/charts/agentgateway-crds
-
-printf '%b\n' "${CYAN}[${GREEN}##########${GRAY}..........${CYAN}]${RESET}"
-
-# ============================================================
-# STEP 03 | INSTALL AGENTGATEWAY
-# ============================================================
-
-helm upgrade -i \
-  --namespace agentgateway-system \
-  agentgateway \
-  oci://cr.agentgateway.dev/charts/agentgateway \
-  --version v1.8.1 \
-  --wait
-
-printf '%b\n' "${CYAN}[${GREEN}###############${GRAY}.....${CYAN}]${RESET}"
-
-# ============================================================
-# STEP 04 | SET DEFAULT NAMESPACE
-# ============================================================
-
-kubectl config set-context --current \
-  --namespace=agentgateway-system
-
-printf '%b\n' "${CYAN}[${GREEN}####################${CYAN}]${RESET}"
-
-# ============================================================
-# DEPLOYMENT COMPLETE
-# ============================================================
-
-printf '\n%b' "$GREEN"
-echo "  SYSTEM ONE INITIALIZATION COMPLETE"
-echo "  AGENTGATEWAY DEPLOYMENT SEQUENCE FINISHED"
-printf '%b\n\n' "$RESET"
-
-# ============================================================
-# CREATE FOREGROUND BANNER
-# ============================================================
-
-
+# Display SYSTEM ONE initialization and Helm output
+echo -e "\e[1;36m"
+cat /tmp/background.log
 
 # Display scenario banner
-
+echo -e "\e[1;32m"
 cat /tmp/banner.txt
 
 echo -e "\n⚡Env Ready⚡\e[0m\n"
