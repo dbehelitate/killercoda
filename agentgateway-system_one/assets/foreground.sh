@@ -7,14 +7,8 @@ RESET=$'\033[0m'
 
 while [ ! -f /tmp/background_ready ]; do sleep 0.1; done
 
-clear
-
-
 
 # Display SYSTEM ONE initialization and Helm output
-echo -e "\e[1;36m"
-cat /tmp/background.log
-
 printf '%b' "$CYAN"
 cat <<'EOF'
 ╔══════════════════════════════════════════════════════════════╗
