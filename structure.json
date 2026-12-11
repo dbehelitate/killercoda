@@ -11,7 +11,7 @@
       "title": "KServe a Chatbot with UI"
     },
     {
-      "path": "agentgateway",
+      "path": "agentgateway-system_one",
       "title": "agentgateway with SystemOne Decisions model"
     },
     {

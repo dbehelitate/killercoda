@@ -2,7 +2,7 @@
   "title": "agentgateway",
   "description": "LLM Prompt Guardrails & System One Decision integration",
   "items": [
-    { "path": "agentgateway--jev" },
-    { "path": "agentgateway--promptfoo" }
+    { "path": "agentgateway-system_one" }
+    { "path": "agentgateway-promptfoo" }
   ]
 }
