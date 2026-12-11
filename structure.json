@@ -8,7 +8,7 @@
     },
     {
       "path": "kserve-only",
-      "title": "KServe a GPT Chatbot"
+      "title": "KServe a Chatbot with UI"
     },
     {
       "path": "agentgateway",
