@@ -1,32 +1,28 @@
 #!/usr/bin/env bash
-set -Eeuo pipefail
+set -e
 
-# ============================================================
-# RESET HANDSHAKE FILES
-# ============================================================
-rm -f \
-  /tmp/system_one_banner.txt \
-  /tmp/system_one_banner.txt.tmp \
-  /tmp/banner.txt \
-  /tmp/banner.txt.tmp \
-  /tmp/background_ready
+CYAN=$'\033[1;36m'
+GREEN=$'\033[1;32m'
+GRAY=$'\033[0;90m'
+RESET=$'\033[0m'
 
-# Keep background setup output out of the foreground terminal.
+rm -f /tmp/banner.txt /tmp/background_ready
 exec > /tmp/background.log 2>&1
 
 # ============================================================
-# SYSTEM ONE | MAKE THE FIRST BANNER AVAILABLE TO foreground.sh
-# foreground.sh prints this file before running the Helm installs.
+# SYSTEM ONE | INITIALIZATION
 # ============================================================
-cat <<'SYSTEM_ONE_EOF' > /tmp/system_one_banner.txt.tmp
+
+printf '%b' "$CYAN"
+cat <<'EOF'
 ╔══════════════════════════════════════════════════════════════╗
 ║                                                              ║
-║  ███████╗██╗   ██╗███████╗████████╗███████╗███╗   ███╗       ║
-║  ██╔════╝╚██╗ ██╔╝██╔════╝╚══██╔══╝██╔════╝████╗ ████║       ║
-║  ███████╗ ╚████╔╝ ███████╗   ██║   █████╗  ██╔████╔██║       ║
-║  ╚════██║  ╚██╔╝  ╚════██║   ██║   ██╔══╝  ██║╚██╔╝██║       ║
-║  ███████║   ██║   ███████║   ██║   ███████╗██║ ╚═╝ ██║       ║
-║  ╚══════╝   ╚═╝  ╚══════╝   ╚═╝   ╚══════╝╚═╝     ╚═╝        ║
+║  ███████╗██╗   ██╗███████╗████████╗███████╗███╗   ███╗      ║
+║  ██╔════╝╚██╗ ██╔╝██╔════╝╚══██╔══╝██╔════╝████╗ ████║      ║
+║  ███████╗ ╚████╔╝ ███████╗   ██║   █████╗  ██╔████╔██║      ║
+║  ╚════██║  ╚██╔╝  ╚════██║   ██║   ██╔══╝  ██║╚██╔╝██║      ║
+║  ███████║   ██║   ███████║   ██║   ███████╗██║ ╚═╝ ██║      ║
+║  ╚══════╝   ╚═╝   ╚══════╝   ╚═╝   ╚══════╝╚═╝     ╚═╝      ║
 ║                                                              ║
 ║   ██████╗ ███╗   ██╗███████╗                                 ║
 ║  ██╔═══██╗████╗  ██║██╔════╝                                 ║
@@ -36,17 +32,71 @@ cat <<'SYSTEM_ONE_EOF' > /tmp/system_one_banner.txt.tmp
 ║   ╚═════╝ ╚═╝  ╚═══╝╚══════╝                                 ║
 ║                                                              ║
 ║              KUBERNETES AGENTGATEWAY DEPLOYMENT              ║
-║                      SYSTEM INITIALIZATION                   ║
+║                      SYSTEM INITIALIZATION                  ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
-SYSTEM_ONE_EOF
-mv /tmp/system_one_banner.txt.tmp /tmp/system_one_banner.txt
+EOF
+printf '%b\n' "$RESET"
 
 # ============================================================
-# CREATE THE ORIGINAL SCENARIO BANNER
-# foreground.sh displays this only after all Helm installs finish.
+# STEP 01 | INSTALL GATEWAY API
 # ============================================================
-cat <<'SCENARIO_EOF' > /tmp/banner.txt.tmp
+
+export GWAPI_VERSION=1.7.0
+
+kubectl apply --server-side \
+  -f "https://github.com/kubernetes-sigs/gateway-api/releases/download/v${GWAPI_VERSION}/standard-install.yaml"
+
+printf '%b\n' "${CYAN}[${GREEN}#####${GRAY}...............${CYAN}]${RESET}"
+
+# ============================================================
+# STEP 02 | INSTALL AGENTGATEWAY CRDs
+# ============================================================
+
+helm upgrade -i --create-namespace \
+  --namespace agentgateway-system \
+  --version v1.8.1 \
+  agentgateway-crds \
+  oci://cr.agentgateway.dev/charts/agentgateway-crds
+
+printf '%b\n' "${CYAN}[${GREEN}##########${GRAY}..........${CYAN}]${RESET}"
+
+# ============================================================
+# STEP 03 | INSTALL AGENTGATEWAY
+# ============================================================
+
+helm upgrade -i \
+  --namespace agentgateway-system \
+  agentgateway \
+  oci://cr.agentgateway.dev/charts/agentgateway \
+  --version v1.8.1 \
+  --wait
+
+printf '%b\n' "${CYAN}[${GREEN}###############${GRAY}.....${CYAN}]${RESET}"
+
+# ============================================================
+# STEP 04 | SET DEFAULT NAMESPACE
+# ============================================================
+
+kubectl config set-context --current \
+  --namespace=agentgateway-system
+
+printf '%b\n' "${CYAN}[${GREEN}####################${CYAN}]${RESET}"
+
+# ============================================================
+# DEPLOYMENT COMPLETE
+# ============================================================
+
+printf '\n%b' "$GREEN"
+echo "  SYSTEM ONE INITIALIZATION COMPLETE"
+echo "  AGENTGATEWAY DEPLOYMENT SEQUENCE FINISHED"
+printf '%b\n\n' "$RESET"
+
+# ============================================================
+# CREATE FOREGROUND BANNER
+# ============================================================
+
+cat <<'EOF' > /tmp/banner.txt
       $$\ $$\                 $$\                 $$\ $$\   $$\                $$\
       $$ |$$ |                $$ |                $$ |\__|  $$ |               $$ |
  $$$$$$$ |$$$$$$$\   $$$$$$\  $$$$$$$\   $$$$$$\  $$ |$$\ $$$$$$\    $$$$$$\ $$$$$$\    $$$$$$\
@@ -75,10 +125,7 @@ $$ |  $$ |$$ |  $$ |$$  ____| $$ |  $$ |$$  ____| $$ |$$ |  $$ |$$\ $$  __ $$ |$
 
 ==================================================
 
-SCENARIO_EOF
-mv /tmp/banner.txt.tmp /tmp/banner.txt
+EOF
 
-# Signal foreground.sh that both banner files are ready.
+# Signal readiness to foreground.sh
 touch /tmp/background_ready
-
-printf 'Banner files prepared for foreground.sh.\n'
