@@ -1,20 +1,29 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-CYAN=$'\033[1;36m'
-GREEN=$'\033[1;32m'
-GRAY=$'\033[0;90m'
-RESET=$'\033[0m'
+# ============================================================
+# TERMINAL COLORS
+# ============================================================
 
-rm -f /tmp/banner.txt /tmp/background_ready
-exec > /tmp/background.log 2>&1
+# Use ANSI colours when stdout is a terminal.
+if [[ -t 1 ]]; then
+  CYAN=$'\033[1;36m'
+  GREEN=$'\033[1;32m'
+  GRAY=$'\033[0;37m'
+  RESET=$'\033[0m'
+else
+  CYAN=''
+  GREEN=''
+  GRAY=''
+  RESET=''
+fi
 
 # ============================================================
 # SYSTEM ONE | INITIALIZATION
 # ============================================================
 
 printf '%b' "$CYAN"
-cat <<'EOF'
+cat <<'BANNER'
 ╔══════════════════════════════════════════════════════════════╗
 ║                                                              ║
 ║  ███████╗██╗   ██╗███████╗████████╗███████╗███╗   ███╗       ║
@@ -35,7 +44,7 @@ cat <<'EOF'
 ║                      SYSTEM INITIALIZATION                   ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
-EOF
+BANNER
 printf '%b\n' "$RESET"
 
 # ============================================================
@@ -78,8 +87,7 @@ printf '%b\n' "${CYAN}[${GREEN}###############${GRAY}.....${CYAN}]${RESET}"
 # STEP 04 | SET DEFAULT NAMESPACE
 # ============================================================
 
-kubectl config set-context --current \
-  --namespace=agentgateway-system
+kubectl config set-context --current --namespace=agentgateway-system
 
 printf '%b\n' "${CYAN}[${GREEN}####################${CYAN}]${RESET}"
 
@@ -93,18 +101,18 @@ echo "  AGENTGATEWAY DEPLOYMENT SEQUENCE FINISHED"
 printf '%b\n\n' "$RESET"
 
 # ============================================================
-# CREATE FOREGROUND BANNER
+# SCENARIO OBJECTIVES
 # ============================================================
 
-cat <<'EOF' > /tmp/banner.txt
-      $$\ $$\                 $$\                 $$\ $$\   $$\                $$\
+cat <<'OBJECTIVES'
+      $$\ $$\\                 $$\                 $$\ $$\   $$\                $$\
       $$ |$$ |                $$ |                $$ |\__|  $$ |               $$ |
  $$$$$$$ |$$$$$$$\   $$$$$$\  $$$$$$$\   $$$$$$\  $$ |$$\ $$$$$$\    $$$$$$\ $$$$$$\    $$$$$$\
 $$  __$$ |$$  __$$\ $$  __$$\ $$  __$$\ $$  __$$\ $$ |$$ |\_$$  _|   \____$$\\_$$  _|  $$  __$$\
 $$ /  $$ |$$ |  $$ |$$$$$$$$ |$$ |  $$ |$$$$$$$$ |$$ |$$ |  $$ |     $$$$$$$ | $$ |    $$$$$$$$ |
 $$ |  $$ |$$ |  $$ |$$  ____| $$ |  $$ |$$  ____| $$ |$$ |  $$ |$$\ $$  __ $$ |$$ |$$\ $$  ____|
 \$$$$$$$ |$$$$$$$  |\$$$$$$$\ $$ |  $$ |\$$$$$$$\ $$ |$$ |  \$$$$  |\$$$$$$$ | \$$$$  |\$$$$$$$\
- \_______|\_______/  \_______|\__|  \__| \_______|\__|\__|   \____/  \_______|  \____/  \_______|
+ \_______|\_______/  \_______|\_______| \_______|\__|\__|   \____/  \_______|  \____/  \_______|
 
 ==================================================
   🎯 SCENARIO OBJECTIVES
@@ -124,23 +132,6 @@ $$ |  $$ |$$ |  $$ |$$  ____| $$ |  $$ |$$  ____| $$ |$$ |  $$ |$$\ $$  __ $$ |$
   • let's build something NASTY using editor
 
 ==================================================
+OBJECTIVES
 
-EOF
-
-# Signal readiness to foreground.sh
-# Create a display helper. Its commands are executed from a script rather
-# than being echoed individually by Killercoda's foreground runner.
-cat > /tmp/show-output.sh <<'SHOW_OUTPUT'
-#!/usr/bin/env bash
-set +e
-
-clear
-printf '\033[1;36m'
-cat /tmp/background.log
-printf '\033[1;32m'
-cat /tmp/banner.txt
-printf '\n⚡Env Ready⚡\033[0m\n'
-SHOW_OUTPUT
-chmod +x /tmp/show-output.sh
-
-touch /tmp/background_ready
+printf '\n%b⚡Env Ready⚡%b\n' "$GREEN" "$RESET"
