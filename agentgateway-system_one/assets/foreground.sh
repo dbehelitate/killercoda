@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+CYAN=$'\033[1;36m'
+GREEN=$'\033[1;32m'
+GRAY=$'\033[0;90m'
+RESET=$'\033[0m'
 
 while [ ! -f /tmp/background_ready ]; do sleep 0.1; done
 
