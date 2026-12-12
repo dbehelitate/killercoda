@@ -2,9 +2,9 @@
 
 ```
 export GWAPI_VERSION=1.7.0
-
 kubectl apply --server-side \
-  -f "https://github.com/kubernetes-sigs/gateway-api/releases/download/v${GWAPI_VERSION}/standard-install.yaml"
+  -f "https://github.com/kubernetes-sigs/gateway-api/releases/download/v${GWAPI_VERSION}/experimental-install.yaml"
+
 ```
 
 ```
