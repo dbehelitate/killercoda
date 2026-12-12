@@ -1,8 +1,0 @@
-{
-  "title": "agentgateway",
-  "description": "LLM Prompt Guardrails & System One Decision integration",
-  "items": [
-    { "path": "agentgateway-system_one" }
-    { "path": "agentgateway-promptfoo" }
-  ]
-}
